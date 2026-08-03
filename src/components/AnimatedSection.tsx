@@ -84,7 +84,7 @@ function buildVariants(
 }
 
 function VariantSection({ section }: { section: AnimatedSectionData }) {
-  const duration = section.duration ?? 0.6;
+  const duration = section.duration ?? 1.2;
   const delay = section.delay ?? 0;
   const variants = buildVariants(section.animationType, duration, delay);
   const is3d = section.animationType === "card3d";
@@ -120,7 +120,11 @@ function VariantSection({ section }: { section: AnimatedSectionData }) {
 
 const itemVariants: Variants = {
   hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, ease: "easeOut" },
+  },
 };
 
 function StaggerSection({
@@ -143,7 +147,7 @@ function StaggerSection({
       variants={{
         visible: {
           transition: {
-            staggerChildren: unit === "word" ? 0.06 : 0.02,
+            staggerChildren: unit === "word" ? 0.12 : 0.045,
             delayChildren: delay,
           },
         },
@@ -181,9 +185,10 @@ function BlurWord({
   total: number;
   progress: MotionValue<number>;
 }) {
-  // Each word sharpens over its own slice of the scroll range.
-  const start = (index / total) * 0.6;
-  const end = start + 0.25;
+  // Each word sharpens over its own slice of the scroll range. Words share
+  // most of the range and overlap, so the whole line clears gradually.
+  const start = (index / total) * 0.7;
+  const end = start + 0.3;
   const opacity = useTransform(progress, [start, end], [0.15, 1]);
   const blur = useTransform(progress, [start, end], [8, 0]);
   const filter = useTransform(blur, (b) => `blur(${b}px)`);
@@ -199,7 +204,8 @@ function BlurSection({ section }: { section: AnimatedSectionData }) {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ["start 0.9", "start 0.25"],
+    // Wider scroll window => the blur→sharp reveal plays out over more scroll.
+    offset: ["start 0.95", "start 0.05"],
   });
   const words = (section.body || section.title).split(/\s+/);
 
@@ -263,7 +269,7 @@ function ParallaxSection({ section }: { section: AnimatedSectionData }) {
 // ---- Marquee: infinite looping strip ---------------------------------------
 
 function MarqueeSection({ section }: { section: AnimatedSectionData }) {
-  const speed = 18 - 12 * (section.intensity ?? 0.5); // higher intensity = faster
+  const speed = 32 - 18 * (section.intensity ?? 0.5); // seconds per loop; higher intensity = faster
   const text = section.title;
 
   return (
