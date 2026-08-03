@@ -1,14 +1,18 @@
 # Sanity Animation Sample
 
 A sample project where **Sanity.io** (headless CMS) drives on-page animations
-built with **Framer Motion**. Single Next.js (App Router) app with an embedded
+built with **Motion**. Single Next.js (App Router) app with an embedded
 Sanity Studio at `/studio`. Ships with Docker Compose for quick remote deploys.
 
 - **Frontend** (`/`) — fetches `animatedSection` documents from Sanity and
   renders each with a CMS-selected animation.
 - **Studio** (`/studio`) — edit content in the browser.
-- Stack: Next.js 15 · React 19 · Sanity v3 · Framer Motion · Tailwind CSS ·
-  pnpm · Node 22.
+- Stack: Next.js 15 · React 19 · Sanity v3 · Motion (`motion/react`) · Lenis
+  smooth-scroll · Tailwind CSS · pnpm · Node 22.
+- Animation types (per section, chosen in Studio): `fade`, `slide`, `scale`,
+  `stagger`, `staggerChars`, `blur` (scroll blur→sharp), `parallax`, `mask`
+  (clip reveal), `card3d` (3D rotate), `marquee`. Plus a global scroll-progress
+  bar. Effect strength is controlled by the `intensity` field.
 
 ## 1. Create a Sanity project (one-time)
 

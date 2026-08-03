@@ -37,7 +37,19 @@ const client = createClient({
   useCdn: false,
 });
 
-const sections = [
+type SeedSection = {
+  _id: string;
+  _type: "animatedSection";
+  title: string;
+  body?: string;
+  animationType: string;
+  duration?: number;
+  delay?: number;
+  intensity?: number;
+  order: number;
+};
+
+const sections: SeedSection[] = [
   {
     _id: "seed-section-fade",
     _type: "animatedSection",
@@ -77,6 +89,66 @@ const sections = [
     duration: 0.5,
     delay: 0.05,
     order: 4,
+  },
+  {
+    _id: "seed-section-stagger-chars",
+    _type: "animatedSection",
+    title: "Character by character",
+    body: "Letters cascade into place for a tactile, typewriter-meets-motion feel.",
+    animationType: "staggerChars",
+    duration: 0.4,
+    delay: 0,
+    intensity: 0.5,
+    order: 5,
+  },
+  {
+    _id: "seed-section-blur",
+    _type: "animatedSection",
+    title: "Blur into focus",
+    body: "Each word sharpens from a dreamy blur as you scroll, guiding the eye word by word through the line.",
+    animationType: "blur",
+    intensity: 0.7,
+    order: 6,
+  },
+  {
+    _id: "seed-section-parallax",
+    _type: "animatedSection",
+    title: "Depth through parallax",
+    body: "The heading and body drift at different speeds against the scroll, giving the layout a sense of layered depth.",
+    animationType: "parallax",
+    intensity: 0.6,
+    order: 7,
+  },
+  {
+    _id: "seed-section-mask",
+    _type: "animatedSection",
+    title: "Wiped into view",
+    body: "A clip-path mask sweeps across to reveal the heading like a curtain pull.",
+    animationType: "mask",
+    duration: 0.9,
+    delay: 0,
+    intensity: 0.5,
+    order: 8,
+  },
+  {
+    _id: "seed-section-card3d",
+    _type: "animatedSection",
+    title: "3D card rotate",
+    body: "The whole section tilts up out of the page in 3D space as it enters the viewport.",
+    animationType: "card3d",
+    duration: 0.8,
+    delay: 0,
+    intensity: 0.6,
+    order: 9,
+  },
+  {
+    _id: "seed-section-marquee",
+    _type: "animatedSection",
+    title: "ENDLESS MOTION",
+    body: "A looping marquee keeps the energy going — speed is driven by intensity from the CMS.",
+    animationType: "marquee",
+    intensity: 0.5,
+    order: 10,
   },
 ];
 

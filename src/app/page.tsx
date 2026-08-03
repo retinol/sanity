@@ -3,9 +3,11 @@ import {
   AnimatedSection,
   type AnimatedSectionData,
 } from "@/components/AnimatedSection";
+import { SmoothScroll } from "@/components/SmoothScroll";
+import { ScrollProgress } from "@/components/ScrollProgress";
 
 const SECTIONS_QUERY = `*[_type == "animatedSection"] | order(order asc){
-  _id, title, body, animationType, duration, delay
+  _id, title, body, animationType, duration, delay, intensity
 }`;
 
 // Render at request time so the build never depends on CMS availability and
@@ -26,10 +28,12 @@ export default async function Home() {
   const sections = await getSections();
 
   return (
-    <main>
+    <SmoothScroll>
+      <ScrollProgress />
+      <main>
       <section className="mx-auto flex min-h-[60vh] max-w-3xl flex-col justify-center px-6 py-24">
         <h1 className="text-5xl font-black tracking-tight sm:text-7xl">
-          Sanity × Framer Motion
+          Sanity × Motion
         </h1>
         <p className="mt-6 text-lg text-neutral-400">
           Scroll down — every section below is authored in Sanity Studio, and
@@ -54,6 +58,7 @@ export default async function Home() {
           <AnimatedSection key={section._id} section={section} />
         ))
       )}
-    </main>
+      </main>
+    </SmoothScroll>
   );
 }
